@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>魔龍修仙直播</title>
+<style>@font-face{font-family:KcPage;font-weight:700;src:url(assets/fonts/noto-sans-tc-700-page.woff2)}:root{color-scheme:dark;--page: #26272c;--bg: #211a22;--panel: #2e2230;--line: #46384a;--edge: #4b3f4e;--text: #f4e9d8;--dim: #cdb8c7;--btn: #3b2f3d;--btn-edge: #6b5a6d;--pink: #c23a82;--pink-edge: #8d1f5c;--red: #7a1a22;--red-edge: #ff5a5a;--gold: #ffd34d;--gain: #8df06a;--loss: #ff8a8a}*{box-sizing:border-box}html{scrollbar-gutter:stable;scrollbar-color:var(--btn-edge) transparent}html,body{margin:0;padding:0;background:var(--page);color:var(--text);font:700 14px/1.4 KcNum,KcText,KcPage,Microsoft JhengHei,微軟正黑體,sans-serif;font-variant-numeric:tabular-nums;max-width:100vw;overflow-x:hidden}body{padding:48px 10px 40px;display:flex;flex-direction:column;align-items:center;gap:14px}h1{display:flex;align-items:center;gap:10px;margin:0;font-size:24px}h1 img{width:40px;height:24px;image-rendering:pixelated}.kc-main-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#btn-main,#btn-float{min-width:190px;padding:15px 22px;border:1px solid var(--pink-edge);border-radius:10px;background:var(--pink);color:#fff;font:inherit;font-size:20px;cursor:pointer}#btn-main[data-action=stop]{border-color:var(--btn-edge);background:var(--btn)}#btn-float{border-color:#7b5fa0;background:#4a3a5c}.kc-plain-btn{min-height:28px;padding:0 10px;border:1px solid var(--pink-edge);border-radius:5px;background:var(--pink);color:#fff;font:inherit;font-size:13px;line-height:1;white-space:nowrap;cursor:pointer}.kc-plain-btn.secondary{border-color:var(--btn-edge);background:var(--btn);color:var(--text)}.kc-plain-btn.danger{border-color:var(--red-edge);background:var(--red)}.kc-plain-btn.active{border-color:var(--pink-edge);background:var(--pink);color:#fff}#btn-main:hover:not(:disabled),#btn-float:hover,.kc-plain-btn:hover:not(:disabled){filter:brightness(1.18)}#btn-main:active:not(:disabled),#btn-float:active,.kc-plain-btn:active:not(:disabled){filter:brightness(.88)}#btn-main:disabled,.kc-plain-btn:disabled{border-color:var(--line);background:var(--panel);color:#9c8b99;cursor:not-allowed}:is(button,input,select,summary):focus-visible{outline:2px solid #8fc7ff;outline-offset:1px}#mini{width:min(320px,94vw);height:470px;border:1px solid var(--edge);border-radius:8px;overflow:hidden}#status{max-width:640px;min-height:20px;color:var(--dim);text-align:center}#settings{width:760px;max-width:94vw;font-size:13px}#settings>summary{width:max-content;margin:0 auto;font-size:15px;cursor:pointer}.kc-card{margin-top:10px;padding:11px 14px 12px;background:var(--bg);border:1px solid var(--edge);border-radius:8px}.kc-card h2{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.2}.muted{color:var(--dim);font-size:12px}.row,.settings-field{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.row{margin-bottom:6px}.muted+.row{margin-top:6px}.settings-field{padding:4px 0}.settings-field label{display:inline-flex;align-items:center;gap:5px}input[type=number],input[type=text],select{min-height:28px;padding:0 7px;border:1px solid var(--btn-edge);border-radius:5px;background:var(--panel);color:var(--text);font:inherit;font-size:13px}::placeholder{color:#a493a1;opacity:1}input[type=checkbox],input[type=range]{margin:0;accent-color:var(--pink)}input[type=checkbox]{width:16px;height:16px}input[type=range]{appearance:none;width:180px;height:8px;border:1px solid var(--btn-edge);border-radius:5px;background:var(--panel);cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border:1px solid var(--pink-edge);border-radius:50%;background:var(--pink)}#prayer-r1,#prayer-r2,#prayer-r3,#prayer-dur{width:62px}#settings table,#potion-slot-table{border-collapse:collapse}#settings th,#settings td,#potion-slot-table th,#potion-slot-table td{padding:5px 14px 5px 0;border-bottom:1px solid var(--line);text-align:left}#settings th,#potion-slot-table th{color:var(--dim);font-size:12px}#sound-list,#log-list{margin:0;padding:0;list-style:none}#sound-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}#sound-list li:last-child{margin-bottom:8px}#sound-list b,#sound-list input{flex:1;min-width:100px}#frame-view{display:block;max-width:100%;margin-top:8px;border:1px solid var(--edge)}#frame-view[hidden]{display:none}#about-block{color:var(--dim);font-size:12px}#log-list{max-height:420px;overflow-y:auto}#log-list li{display:grid;grid-template-columns:112px repeat(4,1fr) 28px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}#log-list time{border-left:3px solid var(--pink);padding-left:9px;line-height:1.35}#log-list small{display:block;color:var(--dim);font-size:12px}#log-list b{font-size:16px;line-height:1.3}#log-list .up b{color:var(--gain)}#log-list .down b{color:var(--loss)}#log-list .x{width:28px;height:28px;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;font-size:15px}#log-list .x:hover{color:var(--loss)}@media(max-width:620px){#log-list li{grid-template-columns:1fr 1fr 28px}#log-list time{grid-column:1 / 3}#log-list li>span:nth-of-type(odd){grid-column:1}#log-list .x{grid-row:1;grid-column:3}}#tab-calibration,#calib-repick-overlay,#prayer-pick,#confirm-overlay{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;background:#0c090dbf}#tab-calibration.active,#calib-repick-overlay.show,#prayer-pick.show,#confirm-overlay.show{display:flex}#tab-calibration{z-index:20;align-items:flex-start;overflow:auto}#confirm-overlay{z-index:70}.kc-calib-dialog,.kc-prayer-pick-box,#confirm-box{max-width:96vw;background:var(--bg);border:1px solid #7d4a68;border-radius:8px;box-shadow:0 10px 28px #00000080;font-size:13px}#confirm-box{max-width:320px;padding:16px;font-size:14px;text-align:center}#confirm-box .row{justify-content:center;margin:12px 0 0}.kc-prayer-pick-box{padding:12px}#prayer-pick-canvas{display:block;max-width:100%;cursor:crosshair;touch-action:none;background:#111;image-rendering:pixelated}#prayer-pick-crop{width:60px;height:60px;background:#111;image-rendering:pixelated}.kc-calib-dialog{width:780px;margin:14px 0 24px;padding:11px 14px 14px}.kc-calib-titlebar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:16px}#calib-header-row{margin-bottom:8px;color:var(--dim)}#calib-header-row.warn{color:var(--gold)}.calib-subtabs{display:flex;gap:4px;margin-bottom:8px}.calib-subpage{display:none}.calib-subpage.active{display:block}.kc-calib-table{width:100%;border-collapse:collapse}.kc-calib-table th{padding:0 6px 4px;color:var(--dim);font-size:12px;text-align:left}.kc-calib-table td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top}.kc-calib-table tbody tr{cursor:pointer}.kc-calib-table tr.selected{background:var(--panel)}.kc-row-name-btn{width:78px}.kc-live-cell,.kc-example-cell{min-width:184px}.kc-live-thumb,.kc-example-thumb{display:block;min-width:40px;min-height:18px;max-width:220px;background:#111;border:1px solid var(--edge);image-rendering:pixelated}.kc-example-thumb.kc-empty{min-height:32px;max-width:184px}.kc-ocr-cell{max-width:210px;color:var(--dim);word-break:break-all}.kc-ocr-cell.ok{color:var(--gain)}.kc-ocr-cell.fail{color:var(--loss)}#potion-slot-table{width:100%;margin-top:10px}#calib-control-bar,#calib-footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}#calib-selected-label{color:var(--gold)}.kc-nudge-group{display:flex;gap:3px;margin-left:6px}.kc-nudge-btn{min-width:28px;padding:0 6px}#calib-page-status{flex:1}#calib-repick-overlay{flex-direction:column}#calib-repick-hint{margin-bottom:10px;font-size:15px}#calib-repick-canvas{max-width:94vw;max-height:82vh;cursor:crosshair;box-shadow:0 0 0 2px #7d4a68}</style>
+</head>
+<body>
+<h1><img src="assets/ui/魔龍圖示_去背.png" alt="" />魔龍修仙</h1>
+<div class="kc-main-buttons">
+<button type="button" id="btn-main">分享遊戲視窗</button>
+<button type="button" id="btn-float">彈出小視窗</button>
+</div>
+<div id="status" role="status">按上面的按鈕分享遊戲視窗。</div>
+<div id="mini"></div>
+<details id="settings">
+<summary>設定</summary>
+<section class="kc-card" id="prayer-settings">
+<h2>祈禱</h2>
+<div id="prayer-detect" class="muted"></div>
+<div class="row">
+<button type="button" id="btn-prayer-pick" class="kc-plain-btn secondary" disabled>框祈禱圖示</button>
+<button type="button" id="btn-prayer-default" class="kc-plain-btn secondary" disabled>改回內建圖示</button>
+</div>
+<div class="settings-field">
+<span>一輪</span>
+<input type="number" id="prayer-dur" min="5" max="3600" step="1" aria-label="一輪幾秒" />
+<span>秒</span>
+<button type="button" class="kc-plain-btn secondary" data-prayer-dur="60">60</button>
+<button type="button" class="kc-plain-btn secondary" data-prayer-dur="90">90</button>
+<button type="button" class="kc-plain-btn secondary" data-prayer-dur="120">120</button>
+</div>
+<div class="settings-field">
+<input type="checkbox" id="prayer-on1" aria-label="第 1 次提醒要響" />
+<span>第 1 次：剩</span>
+<input type="number" id="prayer-r1" min="0" max="600" step="1" placeholder="不用" aria-label="第 1 次提醒剩幾秒" />
+<span>秒</span>
+<select id="prayer-s1" aria-label="第 1 次提醒的聲音"></select>
+<button type="button" class="kc-plain-btn secondary" data-prayer-try="1">試聽</button>
+</div>
+<div class="settings-field">
+<input type="checkbox" id="prayer-on2" aria-label="第 2 次提醒要響" />
+<span>第 2 次：剩</span>
+<input type="number" id="prayer-r2" min="0" max="600" step="1" placeholder="不用" aria-label="第 2 次提醒剩幾秒" />
+<span>秒</span>
+<select id="prayer-s2" aria-label="第 2 次提醒的聲音"></select>
+<button type="button" class="kc-plain-btn secondary" data-prayer-try="2">試聽</button>
+</div>
+<div class="settings-field">
+<input type="checkbox" id="prayer-on3" aria-label="第 3 次提醒要響" />
+<span>第 3 次：剩</span>
+<input type="number" id="prayer-r3" min="0" max="600" step="1" placeholder="不用" aria-label="第 3 次提醒剩幾秒" />
+<span>秒</span>
+<select id="prayer-s3" aria-label="第 3 次提醒的聲音"></select>
+<button type="button" class="kc-plain-btn secondary" data-prayer-try="3">試聽</button>
+</div>
+<div class="muted" id="prayer-warn-hint"></div>
+<div class="settings-field">
+<label><input type="checkbox" id="prayer-onEnd" />時間到再響一次</label>
+<label><input type="checkbox" id="prayer-snd" />聲音</label>
+</div>
+<div class="settings-field">
+<span>音量</span>
+<input type="range" id="prayer-vol" min="0" max="100" step="5" aria-label="音量" />
+</div>
+<div class="settings-field">
+<span>小視窗顯示</span>
+<select id="prayer-show"><option value="all">全部</option><option value="pray">只看祈禱</option><option value="clock">只看時鐘</option></select>
+</div>
+<div class="settings-field">
+<span>倒數寫法</span>
+<select id="prayer-numFmt"><option value="mmss">分秒（1:27）</option><option value="sec">總秒數（87）</option></select>
+</div>
+<div class="settings-field">
+<span>時鐘</span>
+<select id="prayer-hour"><option value="24">24 小時制</option><option value="12">12 小時制</option></select>
+<label><input type="checkbox" id="prayer-secs" />顯示秒</label>
+</div>
+<div class="muted">沒看到圖示時用推估的，看到圖示會自己校正。遊戲請用視窗模式。</div>
+</section>
+<section class="kc-card" id="sound-settings">
+<h2>自己的音效</h2>
+<ul id="sound-list"></ul>
+<div class="row">
+<button type="button" id="btn-sound-rec" class="kc-plain-btn secondary">錄音（最長 5 秒）</button>
+<button type="button" id="btn-sound-rec-cancel" class="kc-plain-btn secondary" hidden>取消錄音</button>
+<button type="button" id="btn-sound-import" class="kc-plain-btn secondary">匯入聲音檔</button>
+<input type="file" id="file-sound" accept="audio/*,.wav,.mp3,.m4a,.ogg" hidden />
+<span class="muted">最多 5 個，只存在你的瀏覽器；錄好或匯入後，上面三次提醒的聲音就選得到。</span>
+</div>
+<div class="muted" id="sound-note" role="status"></div>
+</section>
+<section class="kc-card">
+<h2>道具單價</h2>
+<table id="potion-catalog-table">
+<thead>
+<tr>
+<th>名稱</th>
+<th>種類</th>
+<th>單價</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="potion-catalog-body"></tbody>
+</table>
+<div class="row" style="margin-top: 6px">
+<input type="text" id="new-potion-name" placeholder="名稱" style="width: 100px" />
+<select id="new-potion-kind"><option value="hp">hp</option><option value="mp">mp</option><option value="etc">其他</option></select>
+<input type="number" id="new-potion-price" placeholder="單價" style="width: 80px" min="0" />
+<button id="btn-potion-add" class="kc-plain-btn secondary">新增</button>
+</div>
+</section>
+<section class="kc-card">
+<h2>紀錄</h2>
+<div class="row">
+<button type="button" id="btn-clear-history" class="kc-plain-btn secondary">清除全部紀錄</button>
+<button type="button" id="btn-export-csv" class="kc-plain-btn secondary">匯出 CSV</button>
+<button type="button" id="btn-import-csv" class="kc-plain-btn secondary">匯入 CSV</button>
+<input type="file" id="file-import-csv" accept=".csv" style="display: none" />
+<span id="ranking-note" class="muted"></span>
+</div>
+<ul id="log-list"></ul>
+</section>
+<section class="kc-card">
+<h2>工具</h2>
+<div class="row">
+<button type="button" id="btn-open-calibration" class="kc-plain-btn secondary">手動校準</button>
+<button type="button" id="btn-show-frame" class="kc-plain-btn secondary" disabled>顯示目前畫面</button>
+<button type="button" id="btn-hide-frame" class="kc-plain-btn secondary" hidden>收起畫面</button>
+<button type="button" id="btn-report" class="kc-plain-btn secondary">回報問題</button>
+<span id="diag-note" class="muted" role="status"></span>
+</div>
+<div id="report-hint" class="muted"></div>
+<canvas id="frame-view" width="0" height="0" hidden></canvas>
+<div class="settings-field">
+<button id="btn-clear-all-data" class="kc-plain-btn danger">清除所有本機資料</button>
+<span class="muted">會清掉紀錄、校準、藥水單價、設定、祈禱倒數和這一場的累計，且無法復原</span>
+</div>
+<div id="about-block">版本 <span id="about-version"></span>　·　所有資料只存在你的瀏覽器</div>
+</section>
+</details>
+<div id="prayer-pick">
+<div class="kc-prayer-pick-box">
+<canvas id="prayer-pick-canvas"></canvas>
+<div class="row" style="margin-top: 8px">
+<canvas id="prayer-pick-crop" width="30" height="30"></canvas>
+<span id="prayer-pick-msg" role="status"></span>
+<button type="button" id="btn-prayer-pick-cancel" class="kc-plain-btn secondary">取消</button>
+<button type="button" id="btn-prayer-pick-ok" class="kc-plain-btn" disabled>就用這個</button>
+</div>
+</div>
+</div>
+<section class="tab-page" id="tab-calibration" data-tab="calibration">
+<div class="kc-calib-dialog">
+<header class="kc-calib-titlebar">
+<span>手動校準</span>
+<button type="button" id="btn-calib-titlebar-close" class="kc-plain-btn secondary" title="取消（不儲存）" aria-label="關閉（不儲存）">✕</button>
+</header>
+<div>
+<div id="calib-header-row">分享畫面 · 還沒分享</div>
+<div class="calib-subtabs">
+<button type="button" id="calib-subtab-btn-region" class="kc-plain-btn secondary active" data-subtab="region">區域</button>
+<button type="button" id="calib-subtab-btn-potion" class="kc-plain-btn secondary" data-subtab="potion">藥水</button>
+</div>
+<div class="calib-subpage active" id="calib-subpage-region" data-subtab="region">
+<table class="kc-calib-table" id="calib-row-table">
+<thead>
+<tr>
+<th></th>
+<th>現在截到</th>
+<th>範例</th>
+<th>讀到</th>
+</tr>
+</thead>
+<tbody id="calib-row-body"></tbody>
+</table>
+</div>
+<div class="calib-subpage" id="calib-subpage-potion" data-subtab="potion">
+<table class="kc-calib-table" id="calib-row-table-potion">
+<thead>
+<tr>
+<th></th>
+<th>現在截到</th>
+<th>範例</th>
+<th>讀到</th>
+</tr>
+</thead>
+<tbody id="calib-row-body-potion"></tbody>
+</table>
+<table id="potion-slot-table">
+<thead>
+<tr>
+<th></th>
+<th>血水</th>
+<th>藍水</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>放第幾格</td>
+<td><select id="select-hp-slot"></select></td>
+<td><select id="select-mp-slot"></select></td>
+</tr>
+<tr>
+<td>用哪一種（算錢用）</td>
+<td><select id="select-hp-type"></select></td>
+<td><select id="select-mp-type"></select></td>
+</tr>
+</tbody>
+</table>
+<p id="potion-slot-summary" class="muted"></p>
+</div>
+<div id="calib-control-bar">
+<span class="muted">選中：<span id="calib-selected-label">（無）</span></span>
+<button id="btn-calib-repick" class="kc-plain-btn secondary">重新框選</button>
+<button id="btn-calib-save-example" class="kc-plain-btn secondary" disabled>存成範例</button>
+<span class="kc-nudge-group">
+<button id="btn-calib-up" class="kc-plain-btn secondary kc-nudge-btn">↑</button>
+<button id="btn-calib-left" class="kc-plain-btn secondary kc-nudge-btn">←</button>
+<button id="btn-calib-right" class="kc-plain-btn secondary kc-nudge-btn">→</button>
+<button id="btn-calib-down" class="kc-plain-btn secondary kc-nudge-btn">↓</button>
+</span>
+<span class="kc-nudge-group">
+<button id="btn-calib-w-minus" class="kc-plain-btn secondary kc-nudge-btn">寬－</button>
+<button id="btn-calib-w-plus" class="kc-plain-btn secondary kc-nudge-btn">寬＋</button>
+<button id="btn-calib-h-minus" class="kc-plain-btn secondary kc-nudge-btn">高－</button>
+<button id="btn-calib-h-plus" class="kc-plain-btn secondary kc-nudge-btn">高＋</button>
+</span>
+</div>
+<div id="calib-footer">
+<button id="btn-calib-autolocate" class="kc-plain-btn secondary">自動定位</button>
+<button id="btn-calib-repick-window" class="kc-plain-btn secondary">重選遊戲視窗</button>
+<span id="calib-page-status" class="muted"></span>
+<button id="btn-calib-cancel" class="kc-plain-btn secondary">取消</button>
+<button id="btn-calib-save" class="kc-plain-btn">儲存</button>
+</div>
+</div>
+</div>
+</section>
+<div id="calib-repick-overlay">
+<div id="calib-repick-hint"></div>
+<canvas id="calib-repick-canvas"></canvas>
+</div>
+<div id="confirm-overlay">
+<div id="confirm-box">
+<div id="confirm-message"></div>
+<div class="row">
+<button id="confirm-yes" class="kc-plain-btn danger">確定</button>
+<button type="button" id="confirm-no" class="kc-plain-btn secondary">取消</button>
+</div>
+</div>
+</div>
+<script type="module" src="src/app.mjs?v=1.7.1"></script>
+</body>
+</html>

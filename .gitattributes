@@ -1,0 +1,5 @@
+*.onnx binary
+*.png binary
+*.wasm binary
+vendor/* binary
+*.woff2 binary
